@@ -24,9 +24,39 @@
     --color-conferm: #009D58;
 }
 
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body, h1, ul {
     margin: 0;
     padding: 0;
+}
+
+h1 {
+    margin: 0;
+}
+
+h2 {
+    margin: 0;
+    text-align: left;
+    max-width: 540px;
+    width: 100%;
+}
+
+h3 {
+    margin: 0;
+}
+
+p {
+    margin-top: 0.20em;
+    max-width: 540px;
+    width: 100%;
+}
+
+ul, li {
+    list-style: none;
+    padding: 0.3em 0em 0em 0em;
 }
 
 body {
@@ -46,6 +76,12 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 1em;
+    border-bottom: 2px solid var(--color-border-card);
+}
+
+footer {
+    display: none;
 }
 
 h1 {
@@ -61,6 +97,7 @@ nav {
     bottom: 0;
     background-color: var(--color-surface);
     padding: 10px;
+    border-top: 2px solid var(--color-border-card);
 }
 
 nav ul {
@@ -102,14 +139,70 @@ nav a[aria-current="page"], #login[aria-current='page'] {
     text-underline-offset: 4px;
 }
 
-footer {
-    display: none;
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0em 1.5em 0.5em;
 }
+
+main form {
+    padding: 0em 0em 0em 0em;
+}
+
+.card {
+    border: 1px solid var(--color-border-card);
+    padding: 1em 1em;
+    background: var(--color-background);
+}
+
+.narrow-card {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+input[type="email"], input[type="password"] {
+    border: 1px solid var(--color-border-writing);
+    padding: 0.25em 0.5em;
+    width: 100%;
+}
+
+input[type="email"][aria-invalid="true"], input[type="password"][aria-invalid="true"] {
+    border: 2px solid var(--color-danger);
+}
+
+input[type="submit"] {
+    width: 100%;
+    background-color: var(--color-action);
+    color: var(--color-action-text);
+    border: 2px solid var(--color-border-card);
+    font-weight: bold;
+    padding: 0.50em;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    border: 2px solid var(--color-text);
+}
+
+#errore-password, #errore-email {
+    border: 2px solid var(--color-danger);
+    color: var(--color-danger);
+    font-weight: bold;
+    margin: 0.25em 0 0 0;
+    padding: 0.20em;
+}
+
 
 @media (min-width: 768px) {
 
     nav {
         position: static;
+        border-top: none;
     }
 
     footer {
@@ -123,5 +216,7 @@ footer {
         text-align: center;
         font-size: larger;
         font-weight: bold;
+        border-top: 2px solid var(--color-border-card);
     }
+
 }
