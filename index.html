@@ -12,8 +12,7 @@
     <body>
         <div id="app">
             <header>
-                <button v-else type="button" @click="esci">Esci</button>
-                <h1>CarPolling</h1>
+                <h1>CarPooling</h1>
                 <nav aria-label="Menu">
                     <ul>
                         <li><router-link to="/">Cerca</router-link></li>
@@ -21,12 +20,13 @@
                         <li><router-link to="/i-miei-viaggi">I miei</router-link></li>
                     </ul>
                 </nav>
-                <router-link v-if="!auth.utente" to="/login">Login</router-link>
+                <router-link id="login" v-if="!auth.utente" to="/login">Login</router-link>
+                <button id="esci" v-else type="button" @click="esci">← Esci</button>
             </header>
 
             <main><router-view></router-view></main>
 
-            <footer>CarPolling - Progetto universitario Campus di Cesena</footer>
+            <footer>CarPooling - Progetto universitario Campus di Cesena</footer>
         </div>
     </body>
 </html>
