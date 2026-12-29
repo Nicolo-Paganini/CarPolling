@@ -1,11 +1,10 @@
 import { login } from "../auth.js";
 
 export const Login = {
-    data() { return { email: "", password: "", errori: {}, conferma: ""}; },
+    data() { return { email: "", password: "", errori: {}}; },
     methods: {
         async invia() {
             this.errori = {};
-            this.conferma = "";
 
             if (!this.email.trim()) this.errori.email = "Email obbligatoria.";
             else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email.trim())) this.errori.email = "Inserisci un'email valida.";
@@ -28,7 +27,7 @@ export const Login = {
     template: `
             <h2>Accedi</h2>
             <p>Inserisci le tue credenziali per prenotare o pubblicare passaggi.</p>
-            <div class="card" class="narrow-card">
+            <div class="narrow-card">
                 <h3>Login</h3>
                 <form action="#" method="post" @submit.prevent="invia" novalidate>
                     <ul>
@@ -56,7 +55,6 @@ export const Login = {
                     </ul>
                 </form>
             </div>
-        <p v-if="errori.login" class="errore" role="alert">{{ errori.login }}</p>
-        <p v-if="conferma" class="conferma" role="status">{{ conferma }}</p>`
+        <p v-if="errori.login" class="errore" role="alert">{{ errori.login }}</p>`
 
 };

@@ -157,15 +157,21 @@ main form {
     border: 1px solid var(--color-border-card);
     padding: 1em 1em;
     background: var(--color-background);
-}
-
-.narrow-card {
     width: 100%;
     max-width: 540px;
     margin: 0 auto;
 }
 
-input[type="email"], input[type="password"] {
+.narrow-card {
+    border: 1px solid var(--color-border-card);
+    padding: 1em 1em;
+    background: var(--color-background);
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+input {
     border: 1px solid var(--color-border-writing);
     padding: 0.25em 0.5em;
     width: 100%;
@@ -200,6 +206,10 @@ input[type="submit"]:hover {
 
 @media (min-width: 768px) {
 
+    main {
+        padding: 0.5em 10em;
+    }
+
     nav {
         position: static;
         border-top: none;
@@ -217,6 +227,26 @@ input[type="submit"]:hover {
         font-size: larger;
         font-weight: bold;
         border-top: 2px solid var(--color-border-card);
+    }
+
+    .card {
+        max-width: 100%;
+    }
+
+    .card ul {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 1em;
+        flex-wrap: nowrap;
+    }
+
+    .card ul li {
+        flex: 1;
+    }
+
+    .card ul li:last-child {
+        margin-top: auto;
     }
 
 }
