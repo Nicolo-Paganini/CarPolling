@@ -15,7 +15,7 @@
     --color-action-text: #FFFFFF;
 
     --color-border-card: #D1D5DB;
-    --color-border-writing: ##4B5563;
+    --color-border-writing: #4B5563;
 
     --color-focus: #00010D;
 
@@ -33,6 +33,7 @@ body {
     background-color: var(--color-main-background);
     color: var(--color-text);
     font-family: Arial, Helvetica, sans-serif;
+    padding-bottom: 5rem;
 }
 
 header, footer {
@@ -71,15 +72,31 @@ nav ul {
     padding: 0;
 }
 
-nav li {
+#esci {
     display: block;
     padding: 2px;
-    color: var(--color-action);
+    background-color: var(--color-surface);
+    color: var(--color-action-for-surface);
     font-weight: bold;
     font-size: large;
+    text-decoration: none;
+    border: none;
 }
 
-nav li[aria-current="page"] {
+#esci:hover {
+    cursor: pointer;
+}
+
+nav a, #login {
+    display: block;
+    padding: 2px;
+    color: var(--color-action-for-surface);
+    font-weight: bold;
+    font-size: large;
+    text-decoration: none;
+}
+
+nav a[aria-current="page"], #login[aria-current='page'] {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
@@ -90,10 +107,6 @@ footer {
 }
 
 @media (min-width: 768px) {
-
-    body {
-        padding-bottom: 0;
-    }
 
     nav {
         position: static;
