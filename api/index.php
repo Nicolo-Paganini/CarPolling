@@ -44,16 +44,18 @@ try {
         }
         exit;
     }
-    /*
-    if ($resource === 'passaggio') {
+    
+    if ($resource === 'passaggi') {
         if ($method === 'GET') {
             (new PassaggioController(new PassaggioRepository($db)))->cerca();
         }
-        else if ($method === 'POST') {
+        /*else if ($method === 'POST') {
             (new PassaggioController(new PassaggioRepository($db)))->inserisci();
         }
+        */
+        exit;
     }
-    */
+    
 
     ResponseHelper::error('Risorsa non trovata', 404);
 
