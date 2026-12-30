@@ -1,0 +1,252 @@
+:root {
+    --color-background: #FFFFFF;
+    --color-main-background: #F3F4F6;
+
+    --color-text: #00010D;
+    --color-text-muted: #4B5563;
+
+    --color-danger: #800020;
+    --color-danger-text: #FFFFFF;
+
+    --color-surface: #C4F2F2;
+    --color-action-for-surface: #06507F;
+
+    --color-action: #0678BF;
+    --color-action-text: #FFFFFF;
+
+    --color-border-card: #D1D5DB;
+    --color-border-writing: #4B5563;
+
+    --color-focus: #00010D;
+
+    --color-hover: #055E96;
+
+    --color-conferm: #009D58;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body, h1, ul {
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    margin: 0;
+}
+
+h2 {
+    margin: 0;
+    text-align: left;
+    max-width: 540px;
+    width: 100%;
+}
+
+h3 {
+    margin: 0;
+}
+
+p {
+    margin-top: 0.20em;
+    max-width: 540px;
+    width: 100%;
+}
+
+ul, li {
+    list-style: none;
+    padding: 0.3em 0em 0em 0em;
+}
+
+body {
+    background-color: var(--color-main-background);
+    color: var(--color-text);
+    font-family: Arial, Helvetica, sans-serif;
+    padding-bottom: 5rem;
+}
+
+header, footer {
+    background-color: var(--color-surface);
+    text-align: center;
+    padding: 3px 16px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1em;
+    border-bottom: 2px solid var(--color-border-card);
+}
+
+footer {
+    display: none;
+}
+
+h1 {
+    margin: 0;
+    font-weight: bold;
+    text-align: center;
+}
+
+nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-surface);
+    padding: 10px;
+    border-top: 2px solid var(--color-border-card);
+}
+
+nav ul {
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#esci {
+    display: block;
+    padding: 2px;
+    background-color: var(--color-surface);
+    color: var(--color-action-for-surface);
+    font-weight: bold;
+    font-size: large;
+    text-decoration: none;
+    border: none;
+}
+
+#esci:hover {
+    cursor: pointer;
+}
+
+nav a, #login {
+    display: block;
+    padding: 2px;
+    color: var(--color-action-for-surface);
+    font-weight: bold;
+    font-size: large;
+    text-decoration: none;
+}
+
+nav a[aria-current="page"], #login[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0em 1.5em 0.5em;
+}
+
+main form {
+    padding: 0em 0em 0em 0em;
+}
+
+.card {
+    border: 1px solid var(--color-border-card);
+    padding: 1em 1em;
+    background: var(--color-background);
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+.narrow-card {
+    border: 1px solid var(--color-border-card);
+    padding: 1em 1em;
+    background: var(--color-background);
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+input {
+    border: 1px solid var(--color-border-writing);
+    padding: 0.25em 0.5em;
+    width: 100%;
+}
+
+input[type="email"][aria-invalid="true"], input[type="password"][aria-invalid="true"] {
+    border: 2px solid var(--color-danger);
+}
+
+input[type="submit"] {
+    width: 100%;
+    background-color: var(--color-action);
+    color: var(--color-action-text);
+    border: 2px solid var(--color-border-card);
+    font-weight: bold;
+    padding: 0.50em;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    border: 2px solid var(--color-text);
+}
+
+#errore-password, #errore-email {
+    border: 2px solid var(--color-danger);
+    color: var(--color-danger);
+    font-weight: bold;
+    margin: 0.25em 0 0 0;
+    padding: 0.20em;
+}
+
+
+@media (min-width: 768px) {
+
+    main {
+        padding: 0.5em 10em;
+    }
+
+    nav {
+        position: static;
+        border-top: none;
+    }
+
+    footer {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--color-surface);
+        padding: 1rem;
+        text-align: center;
+        font-size: larger;
+        font-weight: bold;
+        border-top: 2px solid var(--color-border-card);
+    }
+
+    .card {
+        max-width: 100%;
+    }
+
+    .card ul {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 1em;
+        flex-wrap: nowrap;
+    }
+
+    .card ul li {
+        flex: 1;
+    }
+
+    .card ul li:last-child {
+        margin-top: auto;
+    }
+
+}

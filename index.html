@@ -5,9 +5,28 @@
         <meta name="viewport" content="width=device-width", initial-scale="1.0" />
         <title>CarPolling - Campus Cesena</title>
         <link rel="stylesheet" href="./css/style.css" />
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+        <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.js"></script>
         <script type="module" src="./js/app.js"></script>
     </head>
     <body>
-        
+        <div id="app">
+            <header>
+                <h1>CarPooling</h1>
+                <nav aria-label="Menu">
+                    <ul>
+                        <li><router-link to="/">Cerca</router-link></li>
+                        <li><router-link to="/pubblica">Pubblica</router-link></li>
+                        <li><router-link to="/i-miei-viaggi">I miei</router-link></li>
+                    </ul>
+                </nav>
+                <router-link id="login" v-if="!auth.utente" to="/login">Login</router-link>
+                <button id="esci" v-else type="button" @click="esci">← Esci</button>
+            </header>
+
+            <main><router-view></router-view></main>
+
+            <footer>CarPooling - Progetto universitario Campus di Cesena</footer>
+        </div>
     </body>
 </html>
