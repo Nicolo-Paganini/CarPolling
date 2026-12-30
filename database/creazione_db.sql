@@ -4,15 +4,56 @@ SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
 
-CREATE SCHEMA IF NOT EXISTS `carpolling` DEFAULT CHARACTER SET utf8 ;
-USE `carpolling` ;
+CREATE SCHEMA IF NOT EXISTS `carpooling` DEFAULT CHARACTER SET utf8mb4;
+USE `carpooling`;
 
+CREATE TABLE IF NOT EXISTS utente (
+    idutente INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    nome VARCHAR(60) NOT NULL,
+    ruolo ENUM('studente', 'admin') NOT NULL DEFAULT 'studente',
+    attivo TINYINT NOT NULL DEFAULT 1
+) ENGINE = InnoDB;
 
+CREATE TABLE IF NOT EXISTS passaggio (
+    idpassaggio INT AUTO_INCREMENT PRIMARY KEY,
+    partenza VARCHAR(100) NOT NULL,
+    data DATE NOT NULL,
+    ora TIME NOT NULL,
+    ritrovo VARCHAR(100) NOT NULL,
+    posti TINYINT NOT NULL,
+    note VARCHAR(255) NULL,
+    autista INT NOT NULL,
+    rimosso TINYINT NOT NULL DEFAULT 0,
+    FOREIGN KEY (autista) REFERENCES utente(idutente)
+) ENGINE = InnoDB;
 
+CREATE TABLE IF NOT EXISTS prenotazione (
+    passaggio INT NOT NULL,
+    utente INT NOT NULL,
+    PRIMARY KEY (passaggio, utente),
+    FOREIGN KEY (passaggio) REFERENCES passaggio(idpassaggio),
+    FOREIGN KEY (utente) REFERENCES utente(idutente)
+) ENGINE = InnoDB;
 
+CREATE TABLE IF NOT EXISTS tratta (
+    idtratta INT AUTO_INCREMENT PRIMARY KEY,
+    partenza VARCHAR(100) NOT NULL UNIQUE,
+    ordine INT NOT NULL
+) ENGINE = InnoDB;
 
-
--- End of the file
+CREATE TABLE IF NOT EXISTS segnalazione (
+    idsegnalazione INT AUTO_INCREMENT PRIMARY KEY,
+    passaggio INT NOT NULL,
+    utente INT NOT NULL,
+    motivo VARCHAR(255) NOT NULL,
+    data DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    stato ENUM('aperta', 'archiviata', 'rimosso') NOT NULL DEFAULT 'aperta',
+    data_gestione DATETIME NULL,
+    FOREIGN KEY (passaggio) REFERENCES passaggio(idpassaggio),
+    FOREIGN KEY (utente) REFERENCES utente(idutente)
+) ENGINE = InnoDB;
 
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;

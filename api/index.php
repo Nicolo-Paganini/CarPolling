@@ -1,6 +1,65 @@
 <?php
-ini_set('display_errores', '1');
+ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 
 session_start();
+require_once __DIR__ . '/../helpers/ResponseHelper.php';
+require_once __DIR__ . '/../controllers/AuthController.php';
+require_once __DIR__ . '/../repositories/AuthRepository.php';
+require_once __DIR__ . '/../repositories/PassaggioRepository.php';
+require_once __DIR__ . '/../controllers/PassaggioController.php';
+
+try {
+    require_once __DIR__ . '/../config/database.php';
+    $method = $_SERVER['REQUEST_METHOD'];
+    $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
+
+    if (strpos($path, $base) !== 0) {
+        ResponseHelper::error('Percorso non valido', 404);
+        exit;
+    }
+    $resource = trim(substr($path, strlen($base)), '/');
+    if ($resource === 'index.php') {
+        $resource = '';
+    }
+
+    $extra = ['login'=>'POST', 'logout'=>'POST', 'sessione'=>'GET', 'tratte_frequenti'=>'GET'];
+    if (isset($extra[$resource])) {
+        if ($method !== $extra[$resource]) {
+            header('Allow: ' . $extra[$resource]);
+            ResponseHelper::error('Metodo non consentito', 405);
+            exit;
+        }
+        $auth = new AuthController(new AuthRepository($db));
+        if ($resource === 'login') {
+            $auth->login();
+        }
+        else if ($resource === 'logout') {
+            $auth->logout();
+        }
+        else if ($resource == 'sessione') {
+            $auth->session();
+        }
+        exit;
+    }
+    
+    if ($resource === 'passaggi') {
+        if ($method === 'GET') {
+            (new PassaggioController(new PassaggioRepository($db)))->cerca();
+        }
+        /*else if ($method === 'POST') {
+            (new PassaggioController(new PassaggioRepository($db)))->inserisci();
+        }
+        */
+        exit;
+    }
+    
+
+    ResponseHelper::error('Risorsa non trovata', 404);
+
+} catch (Throwable $e) {
+    error_log($e->getMessage());
+    ResponseHelper::error('Errore del server', 500);
+}

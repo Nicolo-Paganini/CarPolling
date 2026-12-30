@@ -195,7 +195,7 @@ input[type="submit"]:hover {
     border: 2px solid var(--color-text);
 }
 
-#errore-password, #errore-email {
+.errore {
     border: 2px solid var(--color-danger);
     color: var(--color-danger);
     font-weight: bold;
