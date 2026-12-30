@@ -6,6 +6,10 @@ export const Cerca = {
     methods:{
         async cerca() {
 
+        },
+        async scegliTratta(tratta) {
+        this.partenza = tratta.partenza;
+        await this.cerca();
         }
     },
     async mounted() {
@@ -14,10 +18,6 @@ export const Cerca = {
         } catch (e) {
             this.tratteFrequenti = [];
         }
-    },
-    async scegliTratta(tratta) {
-        this.partenza = tratta.partenza;
-        await this.cerca();
     },
 
     template: `
@@ -40,7 +40,7 @@ export const Cerca = {
             <h2>Tratte Frequenti</h2>
                 <ul>
                     <li v-for="tratta in tratteFrequenti" :key="tratta.partenza + '-' + tratta.arrivo">
-                        <button type="button" class="btn-tratta" @scegliTratta(tratta)>
+                        <button type="button" class="btn-tratta" @click="scegliTratta(tratta)">
                             <span class="tratta-rotta">{{ tratta.partenza }} -> {{ tratta.arrivo }}</span>
                             <span class="tratta-info">{{ tratta.posti }} posti - {{ tratta.giorno }}</span>
                         </button>

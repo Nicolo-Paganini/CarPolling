@@ -9,7 +9,7 @@ try {
 
 const app = Vue.createApp({
     data() { return {auth, error:''};},
-    method: {
+    methods: {
         async esci() {
             try {
                 await logout();
