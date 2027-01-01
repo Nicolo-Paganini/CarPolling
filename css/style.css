@@ -171,7 +171,7 @@ main form {
     margin: 0 auto;
 }
 
-.narrow-card textarea {
+textarea {
     width: 100%;
     resize: vertical;
 }
@@ -198,6 +198,51 @@ input[type="submit"], .primary-button {
 
 input[type="submit"]:hover, .primary-button:hover {
     border: 2px solid var(--color-text);
+}
+
+.annulla-button {
+    width: 100%;
+    background-color: var(--color-background);
+    color: var(--color-danger);
+    border: 2px solid var(--color-danger);
+    font-weight: bold;
+    padding: 0.50em;
+    cursor: pointer;
+}
+
+.annulla-button:hover {
+    width: 100%;
+    background-color: var(--color-danger);
+    color: var(--color-background);
+    border: 2px solid var(--color-text);
+    font-weight: bold;
+    padding: 0.50em;
+    cursor: pointer;
+}
+
+.secondary-button {
+    width: 100%;
+    background-color: var(--color-background);
+    color: var(--color-action-for-surface);
+    border: 2px solid var(--color-action);
+    font-weight: bold;
+    padding: 0.50em;
+    cursor: pointer;
+}
+
+.secondary-button:hover {
+    width: 100%;
+    background-color: var(--color-action);
+    color: var(--color-background);
+    border: 2px solid var(--color-text);
+}
+
+.segnala-button {
+    color: var(--color-danger);
+    border: none;
+    text-decoration: 2px underline;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 .errore {
