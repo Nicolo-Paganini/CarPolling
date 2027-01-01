@@ -93,6 +93,9 @@ export const Cerca = {
                             <p>{{ p.partenza }} → Cesena</p>
                             <p>{{ p.data }} - {{ p.ritrovo }}</p>
                             <p>{{ p.posti_liberi }} posti disponibili</p>
+                            <router-link class="secondary-button" :to="'/passaggio/' + p.idpassaggio">
+                                Vedi Dettagli
+                            </router-link>
                         </li>
                     </ul>
             </div>

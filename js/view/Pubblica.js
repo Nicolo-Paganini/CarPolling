@@ -1,10 +1,12 @@
+import { jsonOptions, richiestaAPI } from "../data.js";
 
 
 export const Pubblica = {
-    data() { return { errori: {}, partenza: "", data: "", ora: "", posti: "", ritrovo: "", note: "" }},
+    data() { return { errori: {}, partenza: "", data: "", ora: "", posti: "", ritrovo: "", note: "", successo: false}},
     methods: {
         async pubblica(){
             this.errori = {};
+            this.successo = false;
 
             if (!this.partenza.trim()) this.errori.partenza = "Impostare un luogo di partenza.";
             if (!this.data.trim()) this.errori.data = "Impostare una data.";
@@ -19,8 +21,19 @@ export const Pubblica = {
             if (!this.ritrovo.trim()) this.errori.ritrovo = "Impostare un luogo di ritrovo.";
             if (Object.keys(this.errori).length) return;
 
+            const dati = {
+                partenza: this.partenza.trim(),
+                data: this.data,
+                ora: this.ora,
+                posti: Number(this.posti),
+                ritrovo: this.ritrovo.trim(),
+                note: this.note.trim()
+            }
+
             try {
-                
+                await richiestaAPI('passaggi', jsonOptions('POST', dati));
+                this.partenza = this.data = this.ora = this.posti = this.ritrovo = this.note = "";
+                this.successo = true;
             } catch (e) {
                 this.errori.pubblica = e.message;
             }
@@ -83,5 +96,6 @@ export const Pubblica = {
                     </ul>
                 </form>
                 <p v-if="errori.pubblica" class="errore" role="alert">{{ errori.pubblica }}</p>
+                <p v-if="successo" class="conferma" role="status">Passaggio pubblicato.</p>
             </div>`
 };
