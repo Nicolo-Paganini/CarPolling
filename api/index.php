@@ -25,7 +25,7 @@ try {
         $resource = '';
     }
 
-    $extra = ['login'=>'POST', 'logout'=>'POST', 'sessione'=>'GET', 'tratte_frequenti'=>'GET'];
+    $extra = ['login'=>'POST', 'logout'=>'POST', 'sessione'=>'GET'];
     if (isset($extra[$resource])) {
         if ($method !== $extra[$resource]) {
             header('Allow: ' . $extra[$resource]);
@@ -53,6 +53,13 @@ try {
             (new PassaggioController(new PassaggioRepository($db)))->inserisci();
         }
         */
+        exit;
+    }
+
+    if ($resource === 'tratte_frequenti') {
+        if ($method === 'GET') {
+            (new PassaggioController(new PassaggioRepository($db)))->tratteFrequenti();
+        }
         exit;
     }
     

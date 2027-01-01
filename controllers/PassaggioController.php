@@ -14,12 +14,16 @@ class PassaggioController {
             ResponseHelper::error('Partenza non valida', 400);
             return;
         }
-        else if (!is_string($data) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $data)) {
+        else if ($data !== null && (!is_string($data) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $data))) {
             ResponseHelper::error('Data non valida', 400);
             return;
         }
 
         ResponseHelper::json($this->repository->cerca(trim($partenza), $data));
+    }
+
+    public function tratteFrequenti() {
+        ResponseHelper::json($this->repository->tratteFrequenti());
     }
 
 }

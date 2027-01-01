@@ -33,7 +33,7 @@ export const Login = {
                     <ul>
                         <li><label for="email">Email:</label></li>
                         <li><input type="email" id="email" name="email" autocomplete="email" 
-                                placeholder="[es. studente@unibo.it]" v-model="email" 
+                                placeholder="[es. studente@unibo.it]" v-model="email" autofocus required
                                 :aria-invalid="!!errori.email" 
                                 :aria-describedby="errori.email ? 'errore-email' : undefined">
 
@@ -43,7 +43,7 @@ export const Login = {
                         </li>
                         <li><label for="password">Password:</label></li>
                         <li><input type="password" id="password" name="password" autocomplete="current-password" 
-                                placeholder="[almeno 8 caratteri]" v-model="password" 
+                                placeholder="[almeno 8 caratteri]" v-model="password" required
                                 :aria-invalid="!!errori.password" 
                                 :aria-describedby="errori.password ? 'errore-password' : undefined">
 
@@ -54,7 +54,8 @@ export const Login = {
                         <li><input type="submit" value="Accedi"></li>
                     </ul>
                 </form>
+                <p v-if="errori.login" class="errore" role="alert">{{ errori.login }}</p>
             </div>
-        <p v-if="errori.login" class="errore" role="alert">{{ errori.login }}</p>`
+        `
 
 };

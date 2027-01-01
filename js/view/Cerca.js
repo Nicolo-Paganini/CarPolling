@@ -23,14 +23,25 @@ export const Cerca = {
             }
         },
         async scegliTratta(tratta) {
+            this.errori = {};
+            this.cercato = false;
+            this.passaggi = [];
             this.partenza = tratta.partenza;
-            await this.cerca();
+            this.data = "";
+            try {
+                this.passaggi = await richiestaAPI('passaggi?' + new URLSearchParams({ partenza: tratta.partenza, }));
+                this.cercato = true;
+            }
+            catch (e) {
+                this.errori.cerca = e.message;
+            }
         }
     },
     async mounted() {
         try {
             this.tratteFrequenti = await richiestaAPI('tratte_frequenti');
         } catch (e) {
+            console.error(e);
             this.tratteFrequenti = [];
         }
     },
@@ -46,7 +57,7 @@ export const Cerca = {
                                 </p>
                                 <label for="partenza">Partenza</label>
                                 <input type="text" id="partenza" name="partenza" placeholder="[es. Forlì]"
-                                    v-model="partenza"
+                                    v-model="partenza" autofocus required
                                     :aria-invalid="!!errori.partenza" 
                                     :aria-describedby="errori.partenza ? 'errore-partenza' : undefined">
                             </li>
@@ -55,7 +66,7 @@ export const Cerca = {
                                     role="alert">{{ errori.data }}
                                 </p>
                                 <label for="data">Data</label>
-                                <input type="date" id="data" name="data" v-model="data"
+                                <input type="date" id="data" name="data" v-model="data" required
                                 :aria-invalid="!!errori.data" 
                                 :aria-describedby="errori.data ? 'errore-data' : undefined">
                             </li>
@@ -65,11 +76,10 @@ export const Cerca = {
             </div>
             <div class="card">
                 <h2>Tratte Frequenti</h2>
-                    <ul>
-                        <li v-for="tratta in tratteFrequenti" :key="tratta.partenza + '-' + tratta.arrivo">
+                    <ul class="tratteFrequenti">
+                        <li v-for="tratta in tratteFrequenti" :key="tratta.idtratta">
                             <button type="button" class="btn-tratta" @click="scegliTratta(tratta)">
-                                <span class="tratta-rotta">{{ tratta.partenza }} -> {{ tratta.arrivo }}</span>
-                                <span class="tratta-info">{{ tratta.posti }} posti - {{ tratta.giorno }}</span>
+                                {{ tratta.partenza }} → Cesena
                             </button>
                         </li>
                     </ul>
