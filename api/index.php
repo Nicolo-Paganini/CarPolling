@@ -2,6 +2,7 @@
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
+date_default_timezone_set('Europe/Rome');
 
 session_start();
 require_once __DIR__ . '/../helpers/ResponseHelper.php';
@@ -45,20 +46,39 @@ try {
         exit;
     }
     
+    if ($method === 'GET' && preg_match('#^passaggi/(\d+)$#', $resource, $matches)) {
+        (new PassaggioController(new PassaggioRepository($db)))->dettaglio((int)$matches[1]);
+        exit;
+    }
+
     if ($resource === 'passaggi') {
         if ($method === 'GET') {
             (new PassaggioController(new PassaggioRepository($db)))->cerca();
         }
-        /*else if ($method === 'POST') {
+        else if ($method === 'POST') {
             (new PassaggioController(new PassaggioRepository($db)))->inserisci();
         }
-        */
+        
         exit;
     }
 
     if ($resource === 'tratte_frequenti') {
         if ($method === 'GET') {
             (new PassaggioController(new PassaggioRepository($db)))->tratteFrequenti();
+        }
+        exit;
+    }
+
+    if ($resource === 'prenotazione') {
+        if ($method === 'POST') {
+            (new PassaggioController(new PassaggioRepository($db)))->prenota();
+        }
+        exit;
+    }
+
+    if ($resource === 'segnalazione') {
+        if ($method === 'POST') {
+            (new PassaggioController(new PassaggioRepository($db)))->segnala();
         }
         exit;
     }
