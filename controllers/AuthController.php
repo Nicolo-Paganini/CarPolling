@@ -10,7 +10,7 @@ class AuthController {
         $data = json_decode(file_get_contents('php://input'), true);
 
 
-        if (!is_string($data['email'] ?? null) && !is_string($data['password'] ?? null)) {
+        if (!is_string($data['email'] ?? null) || !is_string($data['password'] ?? null)) {
             ResponseHelper::error('Credenziali non valide', 400);
             return;
         }
