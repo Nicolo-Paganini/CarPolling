@@ -14,7 +14,8 @@ export const I_miei_viaggi = {
     template: `
             <h2>I miei passaggi</h2>
             <p v-if="errori.caricamento" class="errore" role="alert">{{ errori.caricamento }}</p>
-            <div class="narrow-card" v-if="prenotazioni" v-for="prenotazione in prenotazioni" : key="prenotazione.idpassaggio">
+            <p v-if="!prenotazioni.length">Nessuna prenotazione</p>
+            <div class="narrow-card" v-if="prenotazioni" v-for="prenotazione in prenotazioni" :key="prenotazione.idpassaggio">
                 <ul>
                     <li>
                         <h3>Prenotato</h3>
