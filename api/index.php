@@ -73,6 +73,9 @@ try {
         if ($method === 'POST') {
             (new PassaggioController(new PassaggioRepository($db)))->prenota();
         }
+        else if ($method === 'GET') {
+            (new PassaggioController(new PassaggioRepository($db)))->prenotazioni();
+        }
         exit;
     }
 

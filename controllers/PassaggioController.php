@@ -130,4 +130,13 @@ class PassaggioController {
         $this->repository->segnala($id, $utente['idutente'], $motivo);
         ResponseHelper::json(['ok' => true], 201);
     }
+
+    public function prenotazioni() {
+        $utente = $_SESSION['utente'] ?? null;
+        if (!$utente) {
+            ResponseHelper::error('Devi effettuare il login', 401);
+            return;
+        }
+        ResponseHelper::json($this->repository->prenotazioni($utente['idutente']));
+    }
 }

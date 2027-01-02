@@ -101,4 +101,18 @@ class PassaggioRepository {
         $stmt->execute();
     }
 
+    public function prenotazioni($utente) {
+        $stmt = $this->db->prepare(
+            'SELECT p.idpassaggio, p.partenza, p.data, p.ora, p.ritrovo, u.nome AS autista
+            FROM prenotazione pr
+            JOIN passaggio p ON p.idpassaggio = pr.passaggio
+            JOIN utente u ON u.idutente = p.autista
+            WHERE pr.utente = ? AND p.rimosso = 0 AND u.attivo = 1
+            ORDER BY p.data, p.ora'
+        );
+        $stmt->bind_param('i', $utente);
+        $stmt->execute();
+        return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+    }
+
 }
