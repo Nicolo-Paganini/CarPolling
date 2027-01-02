@@ -130,4 +130,32 @@ class PassaggioController {
         $this->repository->segnala($id, $utente['idutente'], $motivo);
         ResponseHelper::json(['ok' => true], 201);
     }
+
+    public function prenotazioni() {
+        $utente = $_SESSION['utente'] ?? null;
+        if (!$utente) {
+            ResponseHelper::error('Devi effettuare il login', 401);
+            return;
+        }
+        ResponseHelper::json($this->repository->prenotazioni($utente['idutente']));
+    }
+
+    public function annullaPrenotazione() {
+        $body = json_decode(file_get_contents('php://input'), true);
+        $id = filter_var($body['idpassaggio'] ?? null, FILTER_VALIDATE_INT);
+        if ($id === false) {
+            ResponseHelper::error('Passaggio non valido', 400);
+            return;
+        }
+        $utente = $_SESSION['utente'] ?? null;
+        if (!$utente) {
+            ResponseHelper::error('Devi effettuare il login', 401);
+            return;
+        }
+        if (!$this->repository->annullaPrenotazione($id, $utente['idutente'])) {
+            ResponseHelper::error('Prenotazione non annullabile', 409);
+            return;
+        }
+        ResponseHelper::json(['ok' => true], 201);
+    }
 }

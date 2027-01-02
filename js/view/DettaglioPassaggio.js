@@ -1,14 +1,9 @@
 import { richiestaAPI, jsonOptions } from "../data.js";
-import { auth } from "../auth.js";
 
 export const DettaglioPassaggio = {
     data() { return { passaggio: null, successo: "", errori: {}, motivo: "" }; },
     methods: {
         async prenota() {
-            if (!auth.utente) {
-                this.$router.push('/login');
-                return;
-            }
             this.successo = "";
             this.errori = {};
             try {
@@ -20,10 +15,6 @@ export const DettaglioPassaggio = {
             }
         },
         apriSegnalazione() {
-            if (!auth.utente) {
-                this.$router.push('/login');
-                return;
-            }
             this.motivo = "";
             this.successo = "";
             this.errori = {};
