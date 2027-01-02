@@ -115,4 +115,15 @@ class PassaggioRepository {
         return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     }
 
+    public function annullaPrenotazione($idpassaggio, $utente) {
+        $stmt = $this->db->prepare(
+            'DELETE pr FROM prenotazione pr
+            JOIN passaggio p ON p.idpassaggio = pr.passaggio
+            WHERE pr.passaggio = ? AND pr.utente = ? AND TIMESTAMP(p.data, p.ora) > NOW()'
+        );
+        $stmt->bind_param('ii', $idpassaggio, $utente);
+        $stmt->execute();
+        return $stmt->affected_rows > 0;
+    }
+
 }

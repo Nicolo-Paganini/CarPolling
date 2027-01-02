@@ -76,6 +76,9 @@ try {
         else if ($method === 'GET') {
             (new PassaggioController(new PassaggioRepository($db)))->prenotazioni();
         }
+        else if ($method === 'DELETE') {
+            (new PassaggioController(new PassaggioRepository($db)))->annullaPrenotazione();
+        }
         exit;
     }
 
